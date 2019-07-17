@@ -1,0 +1,1 @@
+A full (80 minute) observation ~10 CPU hours and therefore ~70 kSU for the ~7000 tied-array beams require for an observation

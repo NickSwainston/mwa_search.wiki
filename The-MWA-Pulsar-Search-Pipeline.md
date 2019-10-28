@@ -47,7 +47,7 @@ All the periodic candidates without DM structure (at least 8 adjacent DMs with s
 ## Folding 
 Uses _prepfold_ to fold on all significant candidates (above 5 sigma). An example command below:
 ```
-prepfold -n 128 -noxwin -noclip -o <obsid>_DM<DM>_ACCEL_<cand_num> -p <period> -dm <DM> -nosearch <fits_files>
+prepfold -n 100 -noxwin -noclip -o <obsid>_DM<DM>_ACCEL_<cand_num> -p <period> -dm <DM> -mask <rfifind_mask> -nsub 256 -npart 120 -dmstep 1 -pstep 1 -pdstep 2 -npfact 2-ndmfact 1 -runavg <fits_files>
 ```
 
 ## Candidates 

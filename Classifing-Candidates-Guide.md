@@ -45,7 +45,7 @@ All candidates that are ranked 3 or 5 will be followed up with the full-length o
 ## Peroidic Candidate Classification <a name="Pclassification"></a>
 Here is a breakdown of PRESTO's periodic candidate classification plot using a bright detection of my favourite pulsar
 
-![bright detection](../wiki_images/1255444104_00:36:14.00_-10:33:59.71_900.00ms_Cand.pfd.png?raw=true)
+![bright detection](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/1255444104_00:36:14.00_-10:33:59.71_900.00ms_Cand.pfd.png)
 
 **Pulse profile:** This is shown in the top left with the label "2 Pulses of Best Profile" (the pulse profile repeated twice). Here you look for a pulsar like signal. The most common is a nice delta function that is greater than the noise. Scattered pulsars (more common at DMs over ~120) show an exponential decay tail due to multi-path scattering. Millisecond pulsars (MSPs) have periods less than ~50 ms and often have much broader (up to 50% of the pulse profile) and complicated pulse profile structure.
 
@@ -79,7 +79,7 @@ Check the Jname, DM and P0 boxes.
 
 Below is an example of a candidate.
 
-![atnf_check_eg1](../wiki_images/atnf_check_eg1.png?raw=true)
+![atnf_check_eg1](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/atnf_check_eg1.png)
 
 Scroll down to the "Condition" window and input
 
@@ -91,7 +91,7 @@ For this candidate, there is no clear DM or period peak, so we use the whole ran
 
 Then scroll down and click TABLE and you will get the following output
 
-![atnf_check_eg1_out](../wiki_images/atnf_check_eg1_out.png?raw=true)
+![atnf_check_eg1_out](https://github.com/NickSwainston/mwa_search/blob/master//wiki_images/atnf_check_eg1_out.png)
 
 Since J0742-2822 is within 30 degrees of the candidate position and the pulsars is only visable in part of the frequency plot it is clear that this is a side-lobe detection of a known pulsar and should be given a **rank of 4**.
 
@@ -99,7 +99,7 @@ Since J0742-2822 is within 30 degrees of the candidate position and the pulsars 
 
 Below is an example of a candidate that returned no results from the above check.
 
-![atnf_check_eg2](../wiki_images/atnf_check_eg2.png?raw=true)
+![atnf_check_eg2](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/atnf_check_eg2.png)
 
 There are 7 peaks in the pulse profile (or 14 if you count the repeated profile) so this is harmonic candidate. Searching for harmonics is tricky because they're not always integer factors of the true period. It's best to first find one with a similar DM and roughly similar position and then divide the candidate period with the known pulsar period and see if it's a reasonable fraction. To do this we use the condition table for only DM so for candidate we input
 
@@ -107,11 +107,11 @@ There are 7 peaks in the pulse profile (or 14 if you count the repeated profile)
 
 I chose these DM values because the peak in DM is between these values. Then use the "Within circular boundary" options to search 30 degrees around the RAJ and DECJ position like so:
 
-![atnf_check_eg2_in](../wiki_images/atnf_check_eg2_in.png?raw=true)
+![atnf_check_eg2_in](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/atnf_check_eg2_in.png)
 
 Which after clicking TABLE you get the output:
 
-![atnf_check_eg2_out](../wiki_images/atnf_check_eg2_out.png?raw=true)
+![atnf_check_eg2_out](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/atnf_check_eg2_out.png)
 
 So since our profile has 7 peaks, our period is likely 1.733495 / 7 = 0.247642. If we divide the periods of J0820-1350 by this period we get 1.238130 / 0.247642 = 4.999677 so since that's so close to an interger we can safely say that we detected the 5/7th harmoic of J0820-1350 and give this candidate a **rank of 4**
 

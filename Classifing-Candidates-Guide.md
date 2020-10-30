@@ -7,10 +7,31 @@
     1. [Checking for known pulsars with the same P and DM](#known_puslar_P_DM)
     2. [Checking for harmonics of known pulsars](#known_puslar_harm)
 6. [Rank 4 and 5 example candidates](#r45)
+    1. [Faint example 1](#r45_f1)
+    2. [Sidelobe example 1](#r45_sl1)
+    3. [Sidelobe example 2](#r45_sl2)
+    4. [Sidelobe example 3](#r45_sl3)
+    5. [Harmonic example 1](#r45_h1)
+    6. [Harmonic example 2](#r45_h2)
+    7. [Harmonic example 3](#r45_h3)
 7. [Rank 3 example candidates](#r3)
+    1. [Faint example 1](#r3_f1)
+    2. [Faint example 2](#r3_f2)
+    3. [Single Pulse example 1](#r3_sp1)
+    4. [Single Pulse example 2](#r3_sp2)
+    5. [Millisecond Pulsar (MSP) example 1](#r3_msp1)
+    6. [Harmoic side-lobe example 1](#r3_hsl1)
+    7. [Harmoic side-lobe example 2](#r3_hsl2)
 8. [Rank 2 example candidates](#r2)
+    1. [Faint example 1](#r2_f1)
 9. [Rank 1 example candidates](#r1)
 10. [Rank 0 example candidates](#r0)
+    1. [RFI example 1](#r0_1)
+    2. [RFI example 2](#r0_2)
+    3. [RFI example 3](#r0_3)
+
+
+
 
 ## Downloading Candidates <a name="download"></a>
 First, you need access to our supercomputing clusters Orthrus and Prometheus which you should contact Sammy McSweeney (sammy.mcsweeney@gmail.com ), so he can create an account for you.

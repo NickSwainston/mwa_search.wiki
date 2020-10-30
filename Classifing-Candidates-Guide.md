@@ -4,6 +4,13 @@
 3. [Periodic Candidate Classification](#Pclassification)
 4. [Single Pulse Candidate Classification](#SPclassification)
 5. [Checking if a candidate is a known pulsar or a harmonic](#known_puslar)
+    1. [Checking for known pulsars with the same P and DM](#known_puslar_P_DM)
+    2. [Checking for harmonics of known pulsars](#known_puslar_harm)
+6. [Rank 4 and 5 example candidates](#r45)
+7. [Rank 3 example candidates](#r3)
+8. [Rank 2 example candidates](#r2)
+9. [Rank 1 example candidates](#r1)
+10. [Rank 0 example candidates](#r0)
 
 ## Downloading Candidates <a name="download"></a>
 First, you need access to our supercomputing clusters Orthrus and Prometheus which you should contact Sammy McSweeney (sammy.mcsweeney@gmail.com ), so he can create an account for you.
@@ -21,7 +28,7 @@ Then once it's downloaded the move into the obsid's positive_detections director
 
 `python cand_move.py`
 
-It can be a bit tricky to install the dependencies, and the cv2 package doesn't seem to work on all laptops so you can instead use a matplotib method using
+It can be a bit tricky to install the dependencies, and the cv2 package doesn't seem to work on all laptops so you can instead use a matplotib method using:
 
 `python cand_move.py -m matplotlib`
 
@@ -75,7 +82,7 @@ To check if a candidate is a known pulsar got to the [ATNF Pulsar Database](http
 
 Check the Jname, DM and P0 boxes.
 
-### Checking for known pulsars with the same P and DM
+### Checking for known pulsars with the same P and DM <a name="known_puslar_P_DM"></a>
 
 Below is an example of a candidate.
 
@@ -89,19 +96,19 @@ For this candidate, there is no clear DM or period peak, so we use the whole ran
 
 `(DM > 73 && DM < 73.5) && (P0 > 0.166 && P0 < 0.167)`
 
-Then scroll down and click TABLE and you will get the following output
+Then scroll down and click TABLE and you will get the following output.
 
 ![atnf_check_eg1_out](https://github.com/NickSwainston/mwa_search/blob/master//wiki_images/atnf_check_eg1_out.png)
 
-Since J0742-2822 is within 30 degrees of the candidate position and the pulsars is only visable in part of the frequency plot it is clear that this is a side-lobe detection of a known pulsar and should be given a **rank of 4**.
+Since J0742-2822 is within 30 degrees of the candidate position and the pulsars is only visible in part of the frequency plot it is clear that this is a side-lobe detection of a known pulsar and should be given a **rank of 4**.
 
-### Checking for harmonics of known pulsars
+### Checking for harmonics of known pulsars <a name="known_puslar_harm"></a>
 
 Below is an example of a candidate that returned no results from the above check.
 
 ![atnf_check_eg2](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/atnf_check_eg2.png)
 
-There are 7 peaks in the pulse profile (or 14 if you count the repeated profile) so this is harmonic candidate. Searching for harmonics is tricky because they're not always integer factors of the true period. It's best to first find one with a similar DM and roughly similar position and then divide the candidate period with the known pulsar period and see if it's a reasonable fraction. To do this we use the condition table for only DM so for candidate we input
+There are 7 peaks in the pulse profile (or 14 if you count the repeated profile) so this is a harmonic candidate. Searching for harmonics is tricky because they're not always integer factors of the true period. It's best to first find one with a similar DM and roughly similar position and then divide the candidate period with the known pulsar period and see if it's a reasonable fraction. To do this, we only use the condition table for DM, so we input
 
 `(DM > 40 && DM < 45)`
 
@@ -113,7 +120,134 @@ Which after clicking TABLE you get the output:
 
 ![atnf_check_eg2_out](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/atnf_check_eg2_out.png)
 
-So since our profile has 7 peaks, our period is likely 1.733495 / 7 = 0.247642. If we divide the periods of J0820-1350 by this period we get 1.238130 / 0.247642 = 4.999677 so since that's so close to an interger we can safely say that we detected the 5/7th harmoic of J0820-1350 and give this candidate a **rank of 4**
+So since our profile has 7 peaks, our period is likely 1.733495 / 7 = 0.247642. If we divide the periods of J0820-1350 by this period we get 1.238130 / 0.247642 = 4.999677 so since that's so close to an integer we can safely say that we detected the 5/7th harmonic of J0820-1350 and give this candidate a **rank of 4**.
+
+## Rank 4 and 5 example candidates <a name="r45"></a>
+
+### Faint example 1 <a name="r45_f1"></a>
+
+![r45_f1](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/r45_faint.png)
+
+This candidate can be seen faintly in the pulse profile, time plot and frequency plot. Even though it is faint, being seen in all 3 of those plots is enough to give us enough confidence to give this candidate a rank of 4 or 5 (depending on if it found to be a known pulsar).
 
 
+### Sidelobe example 1 <a name="r45_sl1"></a>
 
+![r45_sl1](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/r45_sidelobe.png)
+
+This is a very bright detection. The frequency plot shows that the pulsar is not continuous in frequency as this is a side-lobe detection of J0820-1350. If you see a detection this bright, don't get your hopes up as it's likely a known pulsar.
+
+### Sidelobe example 2 <a name="r45_sl2"></a>
+
+![r45_sl1](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/r45_sidelobe_2.png)
+
+The frequency plot shows that the pulsar is not continuous in frequency as this is likely a side-lobe detection.
+
+
+### Sidelobe example 3 <a name="r45_sl3"></a>
+
+![r45_sl1](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/r45_sidelobe_begin.png)
+
+The frequency plot shows that the pulsar is not continuous in frequency as this is likely a side-lobe detection.
+
+
+### Harmonic example 1 <a name="r45_h1"></a>
+
+![r45_h1](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/r45_harmonic.png)
+
+You can see two peaks in the pulse profile, time plot and frequency plot. This is because it is the harmonic of J0450-1248.
+
+
+### Harmonic example 2 <a name="r45_h2"></a>
+
+![r45_h2](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/r45_harmonic_2.png)
+
+You can see three peaks in the pulse profile, time plot and frequency plot. This is because it is the harmonic of J0452-1759.
+
+
+### Harmonic example 3 <a name="r45_h3"></a>
+
+![r45_h3](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/r45_scattered_or_harmonic.png)
+
+The pulse profile is rather wide and looks like it could be scattered, but after checking the ANTF database, it's clear that it's the 13/2 harmonic of J0820-1350 (and also a side-lobe detection). J0820-1350's period is 807 ms, and it is common for harmonic candidates with periods much shorter than the true period to appear scattered or broad in its pulse profile.
+
+
+## Rank 3 example candidates <a name="r3"></a>
+
+### Faint example 1 <a name="r3_f1"></a>
+
+![r3_f1](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/r3_faint.png)
+
+This candidate can be seen faintly in at least parts of the time plot and frequency plot and shows a nice peak in the DM plot. This makes this candidate worthy of a rank of 3.
+
+
+### Faint example 2 <a name="r3_f2"></a>
+
+![r3_f2](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/r3_faint2.png)
+
+This candidate can be seen faintly in pulse profile, at least parts of the time plot and frequency plot and shows a nice peak in the DM plot. This makes this candidate worthy of a rank of 3.
+
+### Single Pulse example 1 <a name="r3_sp1"></a>
+
+![r3_sp1](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/r3_singple_pulse.png)
+
+Don't be alarmed by the horizontal white lines in the time plot, these are a PRESTO plotting artifacts caused by the candidate's long period (6.1 s) and the short obs duration (600 s) meaning there aren't enough pulse rotations to fill the entire time range, so PRESTO leaves gaps. The pulse profile and the frequency plot provide good evidence that this is a pulsar. The infrequent, bright pulses in the time plot suggest it's an intermittent pulsar, so it's best to check the single pulse candidate plot with the same pointing. There is some evidence that it's RFI such as it peaking at 0 DM, but given the other evidence that it's a pulsar, it's still worth following up, so it's given a ranking of 3.
+
+
+### Single Pulse example 2 <a name="r3_sp2"></a>
+
+![r3_sp2](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/r3_singple_pulse2.png)
+
+The infrequent, bright pulses in the time plot suggest it's an intermittent pulsar, so it's best to check the single pulse candidate plot with the same pointing. It may be an RRAT that PRESTO was unable to find its true underlying period. There is some evidence that it's RFI such as it peaking at 0 DM but given the other evidence that it's a pulsar it's still worth following up so it's given a ranking of 3.
+
+### Millisecond Pulsar (MSP) example 1 <a name="r3_msp1"></a>
+
+![r3_msp1](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/r3_msp.png)
+
+MSPs cause the time and frequency plots to be more pixelated and noisier. Detecting and MSP is a greater scientific achievement then finding and normal pulsar, so it's always best to be more lenient than normal pulsars. There is enough pulsar like signals in the pulse profile, time plot and frequency plot to give this candidate a rank of 3.
+
+### Harmoic side-lobe example 1 <a name="r3_hsl1"></a>
+
+![r3_hsl1](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/r3_begin_harmonic_sidelobe.png)
+
+There are two peaks that can be seen in the pulse profile, time plot and part of the frequency plot. This indicates it is likely the harmonic side-lobe detection and should be given a rank of 3.
+
+### Harmoic side-lobe example 2 <a name="r3_hsl2"></a>
+
+![r3_hsl2](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/r3_harmonic_sidelobe.png)
+
+There are three peaks that can be seen in the pulse profile, the start of the time plot and part of the frequency plot. This indicates it is likely the harmonic side-lobe detection that's only seen at the begining of the observation and should be given a rank of 3.
+
+## Rank 2 example candidates <a name="r2"></a>
+
+### Faint example 1 <a name="r2_f1"></a>
+
+![r2_f1](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/r2_faint.png)
+
+If you squint, you may be able to see a faint signal in the pulse profile, time plot and frequency plot. This is too faint to be ranked 3 so should be ranked 2 .
+
+## Rank 1 example candidates <a name="r1"></a>
+
+
+## Rank 0 (RFI) example candidates <a name="r0"></a>
+
+
+### RFI example 1 <a name="r0_1"></a>
+
+![r0_1](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/rfi_1.png)
+
+This candidate is likely RFI due to its period being 1 s and the reverse sweeps in the frequency plot which is likely a signal at 0 DM being dedispersed.
+
+
+### RFI example 2 <a name="r0_2"></a>
+
+![r0_2](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/rfi_2.png)
+
+This candidate is likely RFI due to only being seen in one part of the time plot and frequency plot.
+
+
+### RFI example 3 <a name="r0_3"></a>
+
+![r0_3](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/rfi_3.png)
+
+This candidate is likely RFI due to only being seen in one part of the time plot and frequency plot.

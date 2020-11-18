@@ -6,6 +6,7 @@
 5. [Checking if a candidate is a known pulsar or a harmonic](#known_puslar)
     1. [Checking for known pulsars with the same P and DM](#known_puslar_P_DM)
     2. [Checking for harmonics of known pulsars](#known_puslar_harm)
+    3. [Final checks for known puslars](#final_check)
 6. [Rank 4 and 5 example candidates](#r45)
     1. [Faint example 1](#r45_f1)
     2. [Sidelobe example 1](#r45_sl1)
@@ -142,6 +143,17 @@ Which after clicking TABLE you get the output:
 ![atnf_check_eg2_out](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/atnf_check_eg2_out.png)
 
 So since our profile has 7 peaks, our period is likely 1.733495 / 7 = 0.247642. If we divide the periods of J0820-1350 by this period we get 1.238130 / 0.247642 = 4.999677 so since that's so close to an integer we can safely say that we detected the 5/7th harmonic of J0820-1350 and give this candidate a **rank of 4**.
+
+
+### Final checks for known pulsars <a name="final_check"></a>
+
+If you still can't find the pulsar, increase the DM search range to +/- 10. This will help include known pulsars with inaccurate DMs (often due to them not being updated in decades). 
+
+The final check searches other telescopes candidate lists using the following website:
+
+http://www.naic.edu/~deneva/tabscr/tabscr.php
+
+If it's not found there we are likely the first to find it and is cause for celebration!
 
 ## Rank 4 and 5 example candidates <a name="r45"></a>
 

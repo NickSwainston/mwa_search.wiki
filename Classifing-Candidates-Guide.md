@@ -1,6 +1,6 @@
 # Table of contents
-1. [Downloading Candidates](#download)
-2. [Running the cand_move.py script](#cand_move)
+1. [Setting up a connection to the MWA Pulsar Database server](#connection)
+2. [Ranking candidates on the MWA Pulsar Database](#db_ranking)
 3. [Periodic Candidate Classification](#Pclassification)
 4. [Single Pulse Candidate Classification](#SPclassification)
 5. [Checking if a candidate is a known pulsar or a harmonic](#known_puslar)
@@ -30,31 +30,27 @@
     1. [RFI example 1](#r0_1)
     2. [RFI example 2](#r0_2)
     3. [RFI example 3](#r0_3)
+11. [(Deprecated) Downloading Candidates](#download)
+12. [(Deprecated) Running the cand_move.py script](#cand_move)
 
+## Setting up a connection to the MWA Pulsar Database server <a name="connection"></a>
+The MWA Pulsar Database is not currently hosted on a website, it is hosted on a Nimbus server at Pawsey. To get access to the sever you need a private key that was shared on the pulsar slack group. If you don't have access to slack contact me and I'll send it to you. Move the key to ~/.ssh and change the permissions using
 
+`chmod go-rwx ~/.ssh/smart-web-app`
 
+Then you can forward a port to the server so you can access the database and its webpage with the following command
 
-## Downloading Candidates <a name="download"></a>
-First, you need access to our supercomputing clusters Orthrus and Prometheus which you should contact Sammy McSweeney (sammy.mcsweeney@gmail.com ), so he can create an account for you.
+`ssh -L 8000:localhost:8000 -i ~/.ssh/smart-web-app ubuntu@146.118.70.124`
 
-To find an observation have a look at the following [google doc](https://docs.google.com/spreadsheets/d/17ajLmbDpMoPWq-2oZZ00jPN5i3ifgIRny81SiYTPQ7o/edit?usp=sharing). On the column labelled "Quick pulsar search?" pick and observation with "Candidates require classification/ranking" And change that to "being classified by (your name)".
+Leave the terminal open and in a web browser go to the page `http://localhost:8000/` and you should have access to the database.
 
-Then you want to download the observations candidates from Prometheus to your local machine using a command like this:
+## Ranking candidates on the MWA Pulsar Database <a name="db_ranking"></a>
+To rank the candidates you need an account which you can request from me (Nick). Once you have one you can log in on the page `http://localhost:8000/admin` and then go back to `http://localhost:8000/candidates_ratings/` and click on an image that is "not rated" like the fourth row in the below example.
 
-`rsync -zru prometheus:/data/nswainston/SMART_cand_sorting/<obsid>/positive_detections <obsid>/`
+![not_rated](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/not_rated.png)
 
+This should take you to the candidate ranking app. To submit a ranking put a rank from 1 to 5 in the window, click the "Is RFI?" box if you think it is RFI then click "Submit". If the "Submit" button changes to "Update" you have ranked the candidate and you can click "Rate Next" to move on to the next candidate.
 
-
-## Running the cand_move.py script <a name="cand_move"></a>
-Then once it's downloaded the move into the obsid's positive_detections directory and run this [script](https://github.com/NickSwainston/misc_scripts/blob/master/cand_move.py). The default method can be run like this:
-
-`python cand_move.py`
-
-It can be a bit tricky to install the dependencies, and the cv2 package doesn't seem to work on all laptops so you can instead use a matplotib method using:
-
-`python cand_move.py -m matplotlib`
-
-The script should show you the plot, and then you can give it a ranking from 0 to 5, and it will put it into the subdirectory cand_grade_x where x is your ranking (if you misclick you can manually move the files to a different directory)
 The ranking should be as follows:
 
 **5** An excellent candidate that is definitely worth following up
@@ -284,3 +280,28 @@ This candidate is likely RFI due to only being seen in one part of the time plot
 ![r0_3](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/rfi_3.png)
 
 This candidate is likely RFI due to only being seen in one part of the time plot and frequency plot.
+
+
+
+
+## (Deprecated) Downloading Candidates <a name="download"></a>
+First, you need access to our supercomputing clusters Orthrus and Prometheus which you should contact Sammy McSweeney (sammy.mcsweeney@gmail.com ), so he can create an account for you.
+
+To find an observation have a look at the following [google doc](https://docs.google.com/spreadsheets/d/17ajLmbDpMoPWq-2oZZ00jPN5i3ifgIRny81SiYTPQ7o/edit?usp=sharing). On the column labelled "Quick pulsar search?" pick and observation with "Candidates require classification/ranking" And change that to "being classified by (your name)".
+
+Then you want to download the observations candidates from Prometheus to your local machine using a command like this:
+
+`rsync -zru prometheus:/data/nswainston/SMART_cand_sorting/<obsid>/positive_detections <obsid>/`
+
+
+
+## (Deprecated) Running the cand_move.py script <a name="cand_move"></a>
+Then once it's downloaded the move into the obsid's positive_detections directory and run this [script](https://github.com/NickSwainston/misc_scripts/blob/master/cand_move.py). The default method can be run like this:
+
+`python cand_move.py`
+
+It can be a bit tricky to install the dependencies, and the cv2 package doesn't seem to work on all laptops so you can instead use a matplotib method using:
+
+`python cand_move.py -m matplotlib`
+
+The script should show you the plot, and then you can give it a ranking from 0 to 5, and it will put it into the subdirectory cand_grade_x where x is your ranking (if you misclick you can manually move the files to a different directory)

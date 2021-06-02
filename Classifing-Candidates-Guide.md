@@ -45,7 +45,7 @@ Then you can forward a port to the server so you can access the database and its
 Leave the terminal open and in a web browser go to the page `http://localhost:8000/` and you should have access to the database.
 
 ## Ranking candidates on the MWA Pulsar Database <a name="db_ranking"></a>
-To rank the candidates you need an account which you can request from me (Nick). Once you have one you can log in on the page `http://localhost:8000/admin` and then go back to `http://localhost:8000/candidates_ratings/` and click on an image that is "not rated" like the fourth row in the below example.
+To rank the candidates you need an account which you can request from me (Nick). Once you have one you can log in on the page (in the Administration section) or the URL `http://localhost:8000/login/` and then go back to `http://localhost:8000/candidates_ratings/` and click on an image that is "not rated" like the fourth row in the below example.
 
 ![not_rated](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/not_rated.png)
 

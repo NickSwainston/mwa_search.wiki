@@ -1,13 +1,14 @@
 # Table of contents
 1. [Setting up a connection to the MWA Pulsar Database server](#connection)
-2. [Ranking candidates on the MWA Pulsar Database](#db_ranking)
-3. [Periodic Candidate Classification](#Pclassification)
-4. [Single Pulse Candidate Classification](#SPclassification)
-5. [Checking if a candidate is a known pulsar or a harmonic](#known_puslar)
+2. [Connecting to the MWA Pulsar Database](#connect)
+3. [Ranking candidates on the MWA Pulsar Database](#db_ranking)
+4. [Periodic Candidate Classification](#Pclassification)
+5. [Single Pulse Candidate Classification](#SPclassification)
+6. [Checking if a candidate is a known pulsar or a harmonic](#known_puslar)
     1. [Checking for known pulsars with the same P and DM](#known_puslar_P_DM)
     2. [Checking for harmonics of known pulsars](#known_puslar_harm)
     3. [Final checks for known puslars](#final_check)
-6. [Rank 4 and 5 example candidates](#r45)
+7. [Rank 4 and 5 example candidates](#r45)
     1. [Faint example 1](#r45_f1)
     2. [Sidelobe example 1](#r45_sl1)
     3. [Sidelobe example 2](#r45_sl2)
@@ -15,7 +16,7 @@
     5. [Harmonic example 1](#r45_h1)
     6. [Harmonic example 2](#r45_h2)
     7. [Harmonic example 3](#r45_h3)
-7. [Rank 3 example candidates](#r3)
+8. [Rank 3 example candidates](#r3)
     1. [Faint example 1](#r3_f1)
     2. [Faint example 2](#r3_f2)
     3. [Single Pulse example 1](#r3_sp1)
@@ -23,50 +24,74 @@
     5. [Millisecond Pulsar (MSP) example 1](#r3_msp1)
     6. [Harmoic side-lobe example 1](#r3_hsl1)
     7. [Harmoic side-lobe example 2](#r3_hsl2)
-8. [Rank 2 example candidates](#r2)
+9. [Rank 2 example candidates](#r2)
     1. [Faint example 1](#r2_f1)
-9. [Rank 1 example candidates](#r1)
-10. [Rank 0 example candidates](#r0)
+10. [Rank 1 example candidates](#r1)
+11. [Rank 0 example candidates](#r0)
     1. [RFI example 1](#r0_1)
     2. [RFI example 2](#r0_2)
     3. [RFI example 3](#r0_3)
     4. [RFI example 4](#r0_4)
-11. [(Deprecated) Downloading Candidates](#download)
-12. [(Deprecated) Running the cand_move.py script](#cand_move)
+12. [(Deprecated) Downloading Candidates](#download)
+13. [(Deprecated) Running the cand_move.py script](#cand_move)
 
 ## Setting up a connection to the MWA Pulsar Database server <a name="connection"></a>
 The MWA Pulsar Database is not currently hosted on a website that is hosted on a Nimbus server at Pawsey. To get access to the server, you need a private key that was shared on the pulsar slack group. If you don't have access to slack, contact me, and I'll send it to you. Move the key to ~/.ssh and change the permissions using.
 
 `chmod go-rwx ~/.ssh/smart-web-app`
 
-Now that your ssh key is setup up, whenever you want to access the database and its webpage, you can forward a port to the server with the following command.
+Now that your ssh key is setup up so you do not have to repeat these steps again
+
+## Connecting to the MWA Pulsar Database  <a name="connect"></a>
+Whenever you want to access the database and its webpage, you can forward a port to the server with the following command.
 
 `ssh -L 8000:localhost:8000 -i ~/.ssh/smart-web-app ubuntu@146.118.70.124`
 
-Leave the terminal open and in a web browser, go to the page `http://localhost:8000/`, and you should have access to the database.
+Leave the terminal open and in a web browser, go to the page `http://localhost:8000/`, and you should have access to the database. To rank the candidates, you need an account which you can request from me (Nick). Once you have one, if you're not logging in you'll see something like this:
+
+![not_logged_in_yet](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/not_logged_in_yet.png)
+
+If you see this, click the login in link and input your username and password. If this is your first time, remember to change your password first. Once you're logged in, you should see something like this:
+
+![already_logged_in](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/already_logged_in.png)
+
+If so you're ready to move onto the next step.
 
 ## Ranking candidates on the MWA Pulsar Database <a name="db_ranking"></a>
-To rank the candidates, you need an account which you can request from me (Nick). Once you have one, you can log in on the page (in the Administration section) or the URL `http://localhost:8000/login/` and then go back to `http://localhost:8000/candidates_ratings/` and click on an image that is "not rated" like the fourth row in the below example.
+To rank the candidates, go to the candidate ranking page using the url `http://localhost:8000/candidates_ratings/` or clicking the "Candiate Rating" link on the homepage. This will bring you to a screen like this:
 
 ![not_rated](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/not_rated.png)
 
-This should take you to the candidate ranking app. To submit a ranking put a rank from 1 to 5 in the window, click the "Is RFI?" box if you think it is RFI, then click "Submit". If the "Submit" button changes to "Update", you have ranked the candidate, and you can click "Rate Next" to move on to the next candidate.
+Click on any of the images (doesn't matter if you've already ranked them) and it should take you to the candidate ranking app:
+
+![example_rating](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/example_rating.png)
+
+Tick the "Is RFI?" box if you think it is RFI and any notes (explained soon) then click the 1 to 5 in buttons to give it a ranking from 1 to 5.
 
 The ranking should be as follows:
 
-**5** An excellent candidate that is definitely worth following up
+**5** An bright, excellent candidate that is definitely worth following up
 
-**4** Likely a known pulsar or harmonic of a known pulsar (This will be no longer necessary when we can label candidates as known pulsars)
+**4** Likely a pulsar but not extremely bright
 
-**3** A possible candidate
+**3** A weak possible candidate
 
 **2** A very weak candidate that I have to squint to convince myself that it exists
 
 **1** Noise
 
-**RFI** RFI (Radio Frequency Interference). You mark RFI by ticking (clicking) the RFI box and giving it a ranking of 1
+**RFI** RFI (Radio Frequency Interference). You mark RFI by ticking (clicking) the RFI box and then giving the candidate a ranking. If you think there is a pulsar and RFI you can click RFI and give it a high ranking.
 
-All candidates that are ranked 3 or 5 will be followed up with the full-length observation (80 minutes instead of 10 minutes of data), so feel free to be generous with the 3 rankings if you're unsure.
+All candidates with an average ranking of 3 or more will be followed up with the full-length observation (80 minutes instead of 10 minutes of data), so feel free to be generous with the 3 rankings if you're unsure.
+
+### Notes
+The "Notes (is it a known pulsar?)" window is a field that all users can edit to label candidates in any way the user sees fit. This is designed so we can use SQL queries to find all candidates with similar notes, for example, all the candidates with the same pulsar name. The following are some standard notes to label the candidates with:
+
+**KP <Jname>** This label is for known pulsars and their Jnames. For example, [this candidate](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/example_rating.png) should be labelled "KP J2330-2005".
+
+**GL** This label is for pulsars in the grating lobes (also known as side lobes). For example, [this candidate](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/example_rating.png) can only be seen in part of the frequency band so this is likely a grating lobe detection so should be labelled "GL"
+
+**Harm <factor>** This label is for harmonics of known pulsars. For example, [this candidate](https://github.com/NickSwainston/mwa_search/blob/master/wiki_images/r45_scattered_or_harmonic.png) is a 13/2 harmonic of J0820-1350 (will be explained in future sections) so should be labelled "Harm 6.5"
 
 ## Periodic Candidate Classification <a name="Pclassification"></a>
 Here is a breakdown of PRESTO's periodic candidate classification plot using a bright detection of my favourite pulsar
